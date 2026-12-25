@@ -1,0 +1,7 @@
+﻿# Arduino derleme ciktilari
+build/
+*.hex
+*.elf
+
+# Arac onbellekleri
+.impeccable/
