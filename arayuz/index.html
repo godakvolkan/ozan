@@ -6,74 +6,219 @@
 <title>2 Katlı Sulama & İklim Paneli</title>
 <style>
   :root{
-    --bg:#0f141b; --panel:#171f2a; --panel-2:#1f2a37; --line:#2b3745;
-    --txt:#e6edf3; --muted:#aab8c7; --green:#22c55e; --red:#ef4444;
-    --blue:#3b82f6; --amber:#f59e0b; --cyan:#06b6d4;
+    --bg:#0b1016; --bg-2:#0e141d;
+    --panel:#161e29; --panel-2:#1d2735; --panel-3:#223042;
+    --line:#2a3645; --line-soft:#223040;
+    --txt:#eef3f8; --muted:#aebdcd; --muted-2:#97a8ba;
+    --green:#22c55e; --green-ink:#86efac;
+    --red:#ef4444; --red-ink:#fca5a5;
+    --blue:#3b82f6; --blue-ink:#93c5fd;
+    --amber:#f59e0b; --amber-ink:#fcd34d;
+    --cyan:#06b6d4; --cyan-ink:#67e8f9;
+    --radius:16px;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;}
+  html,body{min-height:100%;}
   body{
-    margin:0; background:var(--bg); color:var(--txt);
-    font-family:"Segoe UI",system-ui,Arial,sans-serif; padding:22px;
+    margin:0; color:var(--txt);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(6,182,212,.10), transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, rgba(34,197,94,.08), transparent 55%),
+      linear-gradient(180deg, var(--bg-2), var(--bg));
+    background-attachment:fixed;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    padding:28px; line-height:1.45;
   }
-  h1{font-size:26px; margin:0 0 4px;}
-  .alt{color:var(--muted); font-size:14px; margin:0 0 18px;}
+  .wrap{max-width:1180px; margin:0 auto;}
+
+  /* ---------- Header ---------- */
+  header.hero{
+    display:flex; align-items:center; gap:16px;
+    margin:0 0 22px;
+  }
+  .hero .logo{
+    width:56px; height:56px; flex:none; border-radius:16px;
+    display:grid; place-items:center; font-size:28px;
+    background:linear-gradient(145deg, #10351f, #0f2a3a);
+    border:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  .hero h1{font-size:28px; font-weight:800; margin:0; letter-spacing:.2px;}
+  .hero .alt{color:var(--muted); font-size:14.5px; margin:3px 0 0;}
+
+  /* ---------- Connection bar ---------- */
   .bar{
-    display:flex; gap:12px; align-items:center; flex-wrap:wrap;
-    background:var(--panel); border:1px solid var(--line);
-    padding:14px 16px; border-radius:12px; margin-bottom:20px;
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line); box-shadow:var(--shadow);
+    padding:14px 18px; border-radius:var(--radius); margin-bottom:22px;
   }
   button{
-    font-size:16px; font-weight:600; padding:10px 20px; border-radius:9px;
-    border:none; cursor:pointer; color:#fff;
+    font:inherit; font-size:15px; font-weight:700; padding:11px 20px;
+    border-radius:11px; border:1px solid transparent; cursor:pointer;
+    color:#07140b; transition:transform .08s ease, filter .15s ease, box-shadow .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
   }
-  #btnConnect{background:#15803d;}
-  #btnDisconnect{background:#b91c1c;}
-  button:disabled{opacity:.4; cursor:not-allowed;}
-  .status{display:flex; align-items:center; gap:9px; font-size:16px; font-weight:600;}
-  .dot{width:13px; height:13px; border-radius:50%; background:var(--muted);}
-  .dot.on{background:var(--green);}
-  .dot.off{background:var(--red);}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px;}
-  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px;}
-  .card h2{margin:0 0 14px; font-size:19px; display:flex; align-items:center; gap:9px;}
-  .big{font-size:46px; font-weight:800; line-height:1;}
-  .unit{font-size:18px; color:var(--muted); font-weight:600;}
-  .row{display:flex; justify-content:space-between; align-items:center; margin:12px 0;}
-  .meter{height:14px; background:var(--panel-2); border-radius:9px; overflow:hidden; margin:8px 0 2px;}
-  .meter > span{display:block; height:100%; width:0; background:var(--cyan); transition:width .4s;}
-  .pill{padding:6px 14px; border-radius:999px; font-weight:700; font-size:15px;}
-  .pill.calisiyor{background:rgba(34,197,94,.18); color:#4ade80;}
-  .pill.durdu{background:rgba(148,163,184,.18); color:#cbd5e1;}
-  .pill.kuru{background:rgba(245,158,11,.18); color:#fbbf24;}
-  .pill.islak{background:rgba(59,130,246,.18); color:#60a5fa;}
+  button:active{transform:translateY(1px);}
+  #btnConnect{
+    background:linear-gradient(180deg,#4ade80,#22c55e);
+    color:#06230f; box-shadow:0 6px 16px rgba(34,197,94,.28);
+  }
+  #btnConnect:hover:not(:disabled){filter:brightness(1.06);}
+  #btnDisconnect{
+    background:transparent; color:var(--red-ink);
+    border-color:rgba(239,68,68,.45);
+  }
+  #btnDisconnect:hover:not(:disabled){background:rgba(239,68,68,.12);}
+  button:disabled{opacity:.4; cursor:not-allowed; box-shadow:none; filter:none;}
+
+  .status{
+    display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700;
+    padding:8px 14px; border-radius:999px;
+    background:var(--panel-3); border:1px solid var(--line-soft);
+  }
+  .dot{
+    width:12px; height:12px; border-radius:50%; background:var(--muted-2);
+    box-shadow:0 0 0 0 rgba(0,0,0,0);
+  }
+  .dot.on{background:var(--green); box-shadow:0 0 0 4px rgba(34,197,94,.18);}
+  .dot.off{background:var(--red); box-shadow:0 0 0 4px rgba(239,68,68,.16);}
+  #lastUpd{margin-left:auto;}
   .muted{color:var(--muted); font-size:14px;}
-  .climate{display:flex; gap:28px; flex-wrap:wrap;}
-  .climate .item{flex:1; min-width:120px;}
-  canvas{width:100%; height:180px; background:var(--panel-2); border-radius:10px; margin-top:8px;}
-  details.help{margin-top:22px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px 16px;}
-  details.help summary{cursor:pointer; font-weight:600; padding:10px 0; font-size:16px;}
-  details.help ol{line-height:1.8; font-size:15px; padding-left:22px;}
-  details.help .note{
-    background:var(--panel-2); border:1px solid rgba(251,191,36,.25);
-    padding:10px 14px; border-radius:8px; margin:10px 0; color:#fde68a;
+
+  /* ---------- Grid & cards ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
+  .card{
+    position:relative; overflow:hidden;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow);
   }
-  code{background:var(--panel-2); padding:2px 7px; border-radius:6px; font-size:14px;}
-  .warn{color:var(--amber); font-weight:600;}
+  .card h2{
+    margin:0 0 16px; font-size:16px; font-weight:700; letter-spacing:.2px;
+    display:flex; align-items:center; gap:10px; color:var(--txt);
+  }
+  .card h2 .ico{
+    width:34px; height:34px; flex:none; border-radius:10px;
+    display:grid; place-items:center; font-size:18px;
+    background:var(--panel-3); border:1px solid var(--line-soft);
+  }
+  .readout{display:flex; align-items:baseline; gap:8px; margin-bottom:4px;}
+  .big{
+    font-size:52px; font-weight:800; line-height:1; letter-spacing:-1px;
+    font-variant-numeric:tabular-nums;
+  }
+  .unit{font-size:17px; color:var(--muted); font-weight:700;}
+
+  .row{display:flex; justify-content:space-between; align-items:center; gap:10px; margin:16px 0 0;}
+  .meter{
+    height:12px; background:var(--panel-3); border-radius:999px;
+    overflow:hidden; margin:12px 0 4px; border:1px solid var(--line-soft);
+  }
+  .meter > span{
+    display:block; height:100%; width:0;
+    background:linear-gradient(90deg,#0891b2,#06b6d4,#22d3ee);
+    border-radius:999px; transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .pill{
+    padding:7px 14px; border-radius:999px; font-weight:700; font-size:13.5px;
+    letter-spacing:.3px; border:1px solid transparent; white-space:nowrap;
+  }
+  .pill.calisiyor{background:rgba(34,197,94,.16); color:var(--green-ink); border-color:rgba(34,197,94,.38);}
+  .pill.durdu{background:rgba(148,163,184,.14); color:#cbd5e1; border-color:rgba(148,163,184,.30);}
+  .pill.kuru{background:rgba(245,158,11,.16); color:var(--amber-ink); border-color:rgba(245,158,11,.38);}
+  .pill.islak{background:rgba(59,130,246,.16); color:var(--blue-ink); border-color:rgba(59,130,246,.38);}
+
+  /* ---------- DHT climate card ---------- */
+  .card.climate-card{
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(245,158,11,.10), transparent 55%),
+      linear-gradient(180deg, var(--panel), var(--panel-2));
+  }
+  .climate{display:flex; gap:16px; flex-wrap:wrap;}
+  .climate .item{
+    flex:1; min-width:130px; padding:16px; border-radius:12px;
+    background:var(--panel-3); border:1px solid var(--line-soft);
+  }
+  .climate .item .lbl{
+    display:flex; align-items:center; gap:7px;
+    color:var(--muted); font-size:13px; font-weight:600; margin-bottom:10px;
+  }
+  .climate .item.temp .big{color:#fbbf24;}
+  .climate .item.hum .big{color:#7dd3fc;}
+
+  /* ---------- Chart card ---------- */
+  .chart-card{margin-top:20px;}
+  .chart-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; margin-bottom:12px;
+  }
+  .chart-head h2{margin:0;}
+  .legend{display:flex; gap:16px; align-items:center;}
+  .legend span{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; color:var(--muted); font-weight:600;}
+  .legend i{width:14px; height:4px; border-radius:2px; display:inline-block;}
+  canvas{
+    display:block; width:100%; height:200px;
+    background:var(--bg-2); border:1px solid var(--line-soft);
+    border-radius:12px; margin-top:4px;
+  }
+
+  /* ---------- Unsupported ---------- */
+  #unsupported.card{border-color:rgba(245,158,11,.4);}
+  #unsupported h2 .ico{background:rgba(245,158,11,.16);}
+
+  /* ---------- Help ---------- */
+  details.help{
+    margin-top:22px;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line); border-radius:var(--radius); padding:4px 18px;
+    box-shadow:var(--shadow);
+  }
+  details.help summary{
+    cursor:pointer; font-weight:700; padding:14px 0; font-size:15.5px;
+    list-style:none; display:flex; align-items:center; gap:10px;
+  }
+  details.help summary::-webkit-details-marker{display:none;}
+  details.help summary::after{content:"▸"; margin-left:auto; color:var(--muted); transition:transform .2s;}
+  details.help[open] summary::after{transform:rotate(90deg);}
+  details.help ol{line-height:1.9; font-size:14.5px; padding-left:22px; margin:4px 0 14px; color:var(--txt);}
+  details.help ol li{margin-bottom:4px;}
+  details.help .note{
+    background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.30);
+    padding:12px 15px; border-radius:10px; margin:6px 0 16px; color:var(--amber-ink);
+    font-size:14px;
+  }
+  code{background:var(--panel-3); padding:2px 8px; border-radius:6px; font-size:13.5px; border:1px solid var(--line-soft);}
+  .warn{color:var(--amber-ink); font-weight:700;}
+
+  @media (max-width:600px){
+    body{padding:16px;}
+    .hero h1{font-size:22px;}
+    .big{font-size:42px;}
+  }
 </style>
 </head>
 <body>
-  <h1>🌱 2 Katlı Sulama & İklim Paneli</h1>
-  <p class="alt">Toprak nem · pompa durumu · sıcaklık & hava nemi — canlı izleme</p>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo">🌱</div>
+    <div>
+      <h1>2 Katlı Sulama &amp; İklim Paneli</h1>
+      <p class="alt">Toprak nem · pompa durumu · sıcaklık &amp; hava nemi — canlı izleme</p>
+    </div>
+  </header>
 
   <div class="bar">
     <button id="btnConnect">🔌 Bağlan</button>
     <button id="btnDisconnect" disabled>Bağlantıyı Kes</button>
     <div class="status"><span class="dot" id="dot"></span><span id="connText">Bağlı değil</span></div>
-    <div class="muted" id="lastUpd" style="margin-left:auto;">Son güncelleme: —</div>
+    <div class="muted" id="lastUpd">Son güncelleme: —</div>
   </div>
 
   <div id="unsupported" style="display:none;" class="card">
-    <h2>⚠️ Tarayıcı desteklemiyor</h2>
+    <h2><span class="ico">⚠️</span> Tarayıcı desteklemiyor</h2>
     <p>Bu panel <b>Web Serial API</b> kullanır. Lütfen sayfayı <b>Google Chrome</b> veya
     <b>Microsoft Edge</b> ile açın (Firefox/Safari desteklemez).</p>
   </div>
@@ -81,8 +226,8 @@
   <div class="grid" id="mainGrid">
     <!-- KAT 1 -->
     <div class="card">
-      <h2>🏠 Kat 1 — Toprak Nem</h2>
-      <div><span class="big" id="k1val">—</span> <span class="unit">/ 1023</span></div>
+      <h2><span class="ico">🏠</span> Kat 1 — Toprak Nem</h2>
+      <div class="readout"><span class="big" id="k1val">—</span> <span class="unit">/ 1023</span></div>
       <div class="meter"><span id="k1bar"></span></div>
       <div class="muted">Nem: <b id="k1pct">—</b></div>
       <div class="row">
@@ -93,8 +238,8 @@
 
     <!-- KAT 2 -->
     <div class="card">
-      <h2>🏠 Kat 2 — Toprak Nem</h2>
-      <div><span class="big" id="k2val">—</span> <span class="unit">/ 1023</span></div>
+      <h2><span class="ico">🏠</span> Kat 2 — Toprak Nem</h2>
+      <div class="readout"><span class="big" id="k2val">—</span> <span class="unit">/ 1023</span></div>
       <div class="meter"><span id="k2bar"></span></div>
       <div class="muted">Nem: <b id="k2pct">—</b></div>
       <div class="row">
@@ -104,26 +249,31 @@
     </div>
 
     <!-- DHT11 -->
-    <div class="card">
-      <h2>🌡️ Ortam (DHT11)</h2>
+    <div class="card climate-card">
+      <h2><span class="ico">🌡️</span> Ortam (DHT11)</h2>
       <div class="climate">
-        <div class="item">
-          <div class="muted">Sıcaklık</div>
-          <div><span class="big" id="tval">—</span> <span class="unit">°C</span></div>
+        <div class="item temp">
+          <div class="lbl">🔥 Sıcaklık</div>
+          <div class="readout"><span class="big" id="tval">—</span> <span class="unit">°C</span></div>
         </div>
-        <div class="item">
-          <div class="muted">Hava Nemi</div>
-          <div><span class="big" id="hval">—</span> <span class="unit">%</span></div>
+        <div class="item hum">
+          <div class="lbl">💧 Hava Nemi</div>
+          <div class="readout"><span class="big" id="hval">—</span> <span class="unit">%</span></div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- GRAFİK -->
-  <div class="card" style="margin-top:18px;">
-    <h2>📈 Toprak Nem Grafiği (son 60 ölçüm)</h2>
-    <div class="muted"><span style="color:#06b6d4;">■</span> Kat 1 &nbsp;&nbsp; <span style="color:#f59e0b;">■</span> Kat 2</div>
-    <canvas id="chart" width="900" height="180"></canvas>
+  <div class="card chart-card">
+    <div class="chart-head">
+      <h2><span class="ico">📈</span> Toprak Nem Grafiği <span class="muted" style="font-weight:600;">(son 60 ölçüm)</span></h2>
+      <div class="legend">
+        <span><i style="background:#06b6d4;"></i> Kat 1</span>
+        <span><i style="background:#f59e0b;"></i> Kat 2</span>
+      </div>
+    </div>
+    <canvas id="chart" width="900" height="200"></canvas>
   </div>
 
   <details class="help">
@@ -137,6 +287,7 @@
     </ol>
     <div class="note">Sadece Chrome/Edge'de çalışır. Veri gelmezse Seri Monitör açık kalmış olabilir, kapatıp tekrar bağlan.</div>
   </details>
+</div>
 
 <script>
 // ---------- Web Serial bağlantı ----------
@@ -271,8 +422,8 @@ function drawChart(){
   const W = cv.width, H = cv.height, pad = 8;
   ctx.clearRect(0,0,W,H);
   // yatay ızgara (0-1023)
-  ctx.strokeStyle = '#2b3745'; ctx.lineWidth = 1;
-  ctx.fillStyle = '#92a0b0'; ctx.font = '11px sans-serif';
+  ctx.strokeStyle = '#223040'; ctx.lineWidth = 1;
+  ctx.fillStyle = '#7d8ea1'; ctx.font = '11px sans-serif';
   for(let i=0;i<=4;i++){
     const y = pad + (H-2*pad)*i/4;
     ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W-pad, y); ctx.stroke();

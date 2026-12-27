@@ -100,3 +100,32 @@ Seri Monitör'den (9600 baud) her katın değerini izle:
 - Sensörü **kuru** toprağa koy → değeri not al (ör. ~1000)
 - Sensörü **ıslak** toprağa koy → değeri not al (ör. ~350)
 - Eşiği ikisinin ortasına ayarla, koddaki `esik[]` değerini güncelle, tekrar yükle.
+
+---
+
+## 🚀 Projeyi sıfırdan çalıştırma (yeni bilgisayarda)
+
+Bu projeyi indiren biri şu adımlarla çalıştırır:
+
+**1. Projeyi indir**
+```
+git clone https://github.com/godakvolkan/ozan.git
+```
+veya GitHub'da **Code → Download ZIP** ile indir.
+
+**2. Donanımı kur** — yukarıdaki *Bağlantılar (Pinler)* bölümüne göre bağla.
+Pompaların her biri **kendi ayrı güç kaynağından** beslenir; pompa GND'leri Arduino'ya bağlanmaz.
+
+**3. Arduino koduna yükle** — [Arduino IDE](https://www.arduino.cc/en/software) ile:
+- `OtomatikSulama/OtomatikSulama.ino` dosyasını aç.
+- **Tools → Manage Libraries**'ten kur: `DHT sensor library` (Adafruit) + `Adafruit Unified Sensor`.
+- **Tools → Board:** Arduino Uno, **Port:** bilgisayardaki COM (listeden seç).
+- **Upload** (ok tuşu).
+
+**4. Web arayüzünü aç**
+- Arduino IDE **Seri Monitör'ü kapalı** olsun.
+- `arayuz/index.html` dosyasını **Chrome** veya **Edge** ile aç.
+- **"Bağlan"** → listeden Arduino portunu seç → değerler canlı gelir.
+
+**Gerekenler:** Arduino IDE + Chrome/Edge + USB kablosu + kurulu devre.
+COM portu her bilgisayarda farklı olabilir; hem IDE'de hem arayüzde listeden seçilir, koda yazılı değildir.
